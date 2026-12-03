@@ -106,7 +106,7 @@ python -m chatlog_keeper.cli wechat --days 30 --out ./out
 python -m chatlog_keeper.cli images --src "<微信图片所在目录>" --out ./out/images
 ```
 
-导出完，用浏览器打开 `out/*_messages.html`，就能像翻聊天记录一样，慢慢回看。
+导出完，用浏览器打开 `out/*_messages.html`，就能像翻聊天记录一样，慢慢回看。页面顶部按最近活动列出每个会话，也可以在文件里直接搜索文字；仍然是单个离线页面，不联网。
 
 ### 拿到解密 key（多数情况自动完成）
 

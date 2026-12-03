@@ -35,13 +35,18 @@ def test_export_json_and_html(tmp_path):
          "ts": 1700000060, "is_self": True},
         {"chat_room": "old friends", "sender": "A", "content": "reunion?",
          "ts": 1700100000, "is_self": False},
+        {"chat_uid": "wxid_raw", "chat_name": "妈妈", "sender_name": "妈妈",
+         "content": "</script><img src=x onerror=alert(1)>",
+         "ts": 1700200000, "is_self": False},
+        {"chat_name": "妈妈", "sender_name": "妈妈", "content": "   ",
+         "ts": 1700200060, "is_self": False},
     ]
     nj = export_json(msgs, tmp_path / "m.json")
     nh = export_html(msgs, tmp_path / "m.html", title="Keepsake")
-    assert nj == 3 and nh == 3
+    assert nj == 5 and nh == 5
 
     data = json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))
-    assert len(data) == 3
+    assert len(data) == 5
     if os.name != "nt":
         assert (tmp_path / "m.json").stat().st_mode & 0o777 == 0o600
         assert (tmp_path / "m.html").stat().st_mode & 0o777 == 0o600
@@ -52,6 +57,20 @@ def test_export_json_and_html(tmp_path):
     # user content must be HTML-escaped, never injected raw
     assert "&lt;b&gt;bold&lt;/b&gt;" in html
     assert "ok <b>bold</b>" not in html
+    assert "妈妈" in html and "wxid_raw" not in html
+    assert "（无文字）" in html
+    assert "id='q'" in html and "class='index'" in html
+    assert "href='#chat-" in html
+    assert "<script>" in html
+    assert "</script><img" not in html and "<img src=x" not in html
+    assert "&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt;" in html
+
+    empty = tmp_path / "empty.html"
+    assert export_html([], empty, title="Empty", source="qq") == 0
+    empty_html = empty.read_text(encoding="utf-8")
+    assert "这次导出没有消息" in empty_html
+    assert "id='q'" not in empty_html
+    assert "QQ" in empty_html
 
 
 def test_img_ext():

@@ -115,7 +115,9 @@ python -m chatlog_keeper.cli images --src "<folder of WeChat images>" --out ./ou
 ```
 
 When it's done, open `out/*_messages.html` in any browser and scroll back
-through your memories.
+through your memories. The page lists every conversation up front (newest
+activity first) and can search the text in the file itself — still one offline
+page, with no network.
 
 ### Getting the decryption key (usually automatic)
 
